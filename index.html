@@ -48,15 +48,37 @@
       font-weight: bold;
     }
 
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
     nav a {
       color: #c9d1d9;
       text-decoration: none;
-      margin-left: 22px;
       font-size: 14px;
     }
 
     nav a:hover {
       color: #58a6ff;
+    }
+
+    .lang-btn {
+      background: transparent;
+      color: #58a6ff;
+      border: 1px solid #58a6ff;
+      border-radius: 6px;
+      padding: 7px 14px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .lang-btn:hover {
+      background: #2385e8;
+      color: white;
     }
 
     .hero {
@@ -157,45 +179,14 @@
         flex-direction: column;
       }
 
-      nav a {
-        margin: 0 7px;
+      .nav-links {
+        justify-content: center;
       }
 
       .hero {
         min-height: 430px;
       }
     }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
-    
-    .lang-btn {
-      background: transparent;
-      color: #58a6ff;
-      border: 1px solid #58a6ff;
-      border-radius: 6px;
-      padding: 7px 14px;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: bold;
-    }
-    
-    .lang-btn:hover {
-      background: #2385e8;
-      color: white;
-    }
-    
-    [dir="rtl"] nav a {
-      margin-left: 0;
-    }
-    
-    [dir="ltr"] nav a {
-      margin-left: 0;
-    }
-    
   </style>
 </head>
 
@@ -203,57 +194,58 @@
 
   <header>
     <div class="container">
-      <div class="nav-links">
-  <a href="#about" data-fa="درباره من" data-en="About">درباره من</a>
-  <a href="#skills" data-fa="مهارت‌ها" data-en="Skills">مهارت‌ها</a>
-  <a href="#portfolio" data-fa="نمونه‌کارها" data-en="Portfolio">نمونه‌کارها</a>
-  <a href="#contact" data-fa="ارتباط با من" data-en="Contact">ارتباط با من</a>
-
-  <button id="languageToggle" class="lang-btn">EN</button>
-</div>
+      <nav>
+        <span class="logo">بلندی.</span>
+        <div class="nav-links">
+          <a href="#about" data-fa="درباره من" data-en="About">درباره من</a>
+          <a href="#skills" data-fa="مهارت‌ها" data-en="Skills">مهارت‌ها</a>
+          <a href="#portfolio" data-fa="نمونه‌کارها" data-en="Portfolio">نمونه‌کارها</a>
+          <a href="#contact" data-fa="ارتباط با من" data-en="Contact">ارتباط با من</a>
+          <button id="languageToggle" class="lang-btn">EN</button>
+        </div>
+      </nav>
     </div>
   </header>
 
   <main>
     <div class="container">
       <div class="hero">
-        <div class="tag">WELCOME TO MY WEBSITE</div>
-        <h1>Hello, I'm <span>Bolandi</span>.</h1>
+        <div class="tag">به وب‌سایت شخصی من خوش آمدید</div>
+        <h1>سلام، من <span>بلندی</span> هستم.</h1>
         <p>
-          Welcome to my personal website.
-          This is where I share my professional background,
-          skills, projects and creative work.
+          به وب‌سایت شخصی من خوش آمدید.
+          اینجا می‌توانید با سوابق حرفه‌ای، مهارت‌ها،
+          پروژه‌ها و فعالیت‌های خلاقانه من آشنا شوید.
         </p>
-        <a class="button" href="#portfolio">Explore My Work</a>
+        <a class="button" href="#portfolio">مشاهده نمونه‌کارها</a>
       </div>
     </div>
 
     <section id="about">
       <div class="container">
-        <h2>About Me</h2>
+        <h2>درباره من</h2>
         <p class="description">
-          I am a creative professional interested in design,
-          technology and digital experiences.
-          This website introduces my work and professional journey.
+          من فردی خلاق و علاقه‌مند به طراحی، فناوری و تجربه‌های دیجیتال هستم.
+          این وب‌سایت برای معرفی فعالیت‌ها و مسیر حرفه‌ای من ایجاد شده است.
         </p>
       </div>
     </section>
 
     <section id="skills">
       <div class="container">
-        <h2>My Skills</h2>
+        <h2>مهارت‌های من</h2>
         <div class="cards">
           <div class="card">
-            <h3>Design</h3>
-            <p>Creative thinking and visual communication.</p>
+            <h3>طراحی</h3>
+            <p>تفکر خلاق و ارتباط بصری.</p>
           </div>
           <div class="card">
-            <h3>Web Design</h3>
-            <p>Modern and responsive website interfaces.</p>
+            <h3>طراحی وب</h3>
+            <p>طراحی رابط‌های مدرن و واکنش‌گرا.</p>
           </div>
           <div class="card">
-            <h3>Technology</h3>
-            <p>Digital tools and technology solutions.</p>
+            <h3>فناوری</h3>
+            <p>ابزارهای دیجیتال و راهکارهای فناوری.</p>
           </div>
         </div>
       </div>
@@ -261,22 +253,22 @@
 
     <section id="portfolio">
       <div class="container">
-        <h2>My Portfolio</h2>
+        <h2>نمونه‌کارهای من</h2>
         <p class="description">
-          Selected projects and professional work will be presented here.
+          پروژه‌های منتخب و فعالیت‌های حرفه‌ای من در این بخش قرار خواهند گرفت.
         </p>
         <div class="cards">
           <div class="card">
-            <h3>Project One</h3>
-            <p>Project description will be added here.</p>
+            <h3>پروژه اول</h3>
+            <p>توضیحات پروژه در این قسمت قرار می‌گیرد.</p>
           </div>
           <div class="card">
-            <h3>Project Two</h3>
-            <p>Project description will be added here.</p>
+            <h3>پروژه دوم</h3>
+            <p>توضیحات پروژه در این قسمت قرار می‌گیرد.</p>
           </div>
           <div class="card">
-            <h3>Project Three</h3>
-            <p>Project description will be added here.</p>
+            <h3>پروژه سوم</h3>
+            <p>توضیحات پروژه در این قسمت قرار می‌گیرد.</p>
           </div>
         </div>
       </div>
@@ -284,22 +276,21 @@
 
     <section id="contact">
       <div class="container contact">
-        <h2>Contact Me</h2>
+        <h2>ارتباط با من</h2>
         <p class="description">
-          Interested in working together? Feel free to contact me.
+          برای همکاری یا دریافت اطلاعات بیشتر می‌توانید با من تماس بگیرید.
         </p>
         <p style="margin-top:20px">
-          Email: <a href="mailto:your-email@privateki.com">
-            bolandi@privateki.com
-          </a>
+          ایمیل: <a href="mailto:bolandi@privateki.com">bolandi@privateki.com</a>
         </p>
       </div>
     </section>
   </main>
 
   <footer>
-    © 2026 HRBolandi. All rights reserved.
+    © 2026 Bolandi. تمامی حقوق محفوظ است.
   </footer>
+
 <script>
   const translations = {
     fa: {
@@ -324,14 +315,16 @@
       ],
       contact: "برای همکاری یا دریافت اطلاعات بیشتر می‌توانید با من تماس بگیرید.",
       email: "ایمیل:",
-      footer: "تمامی حقوق محفوظ است."
+      emailAddress: "bolandi@privateki.com",
+      footer: "تمامی حقوق محفوظ است.",
+      title: "بلندی | وب‌سایت شخصی"
     },
 
     en: {
-      logo: "ASEMAN.",
+      logo: "Bolandi.",
       menu: ["About", "Skills", "Portfolio", "Contact"],
       tag: "WELCOME TO MY WEBSITE",
-      hero: "Hello, I'm <span>Aseman</span>.",
+      hero: "Hello, I'm <span>Bolandi</span>.",
       intro: "Welcome to my personal website. Here you can explore my professional background, skills, projects and creative work.",
       button: "Explore My Work",
       headings: ["About Me", "My Skills", "My Portfolio", "Contact Me"],
@@ -349,7 +342,9 @@
       ],
       contact: "Interested in working together? Feel free to contact me.",
       email: "Email:",
-      footer: "All rights reserved."
+      emailAddress: "bolandi@privateki.com",
+      footer: "All rights reserved.",
+      title: "Bolandi | Personal Portfolio"
     }
   };
 
@@ -391,17 +386,15 @@
     document.querySelector("#contact .description").textContent = t.contact;
 
     const email = document.querySelector("#contact .description + p");
-    email.innerHTML = t.email + ' <a href="mailto:your-email@gmail.com">your-email@gmail.com</a>';
+    email.innerHTML = t.email + ' <a href="mailto:' + t.emailAddress + '">' + t.emailAddress + '</a>';
 
     document.querySelector("footer").innerHTML =
-      "© 2026 Aseman. " + t.footer;
+      "© 2026 Bolandi. " + t.footer;
 
     document.querySelector("#languageToggle").textContent =
       lang === "fa" ? "EN" : "FA";
 
-    document.title = lang === "fa"
-      ? "بلندی | وب‌سایت شخصی"
-      : "Aseman | Personal Portfolio";
+    document.title = t.title;
   }
 
   document.querySelector("#languageToggle").addEventListener("click", () => {
