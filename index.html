@@ -165,6 +165,37 @@
         min-height: 430px;
       }
     }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    
+    .lang-btn {
+      background: transparent;
+      color: #58a6ff;
+      border: 1px solid #58a6ff;
+      border-radius: 6px;
+      padding: 7px 14px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    
+    .lang-btn:hover {
+      background: #2385e8;
+      color: white;
+    }
+    
+    [dir="rtl"] nav a {
+      margin-left: 0;
+    }
+    
+    [dir="ltr"] nav a {
+      margin-left: 0;
+    }
+    
   </style>
 </head>
 
@@ -269,6 +300,116 @@
   <footer>
     © 2026 HRBolandi. All rights reserved.
   </footer>
+<script>
+  const translations = {
+    fa: {
+      logo: "بلندی.",
+      menu: ["درباره من", "مهارت‌ها", "نمونه‌کارها", "ارتباط با من"],
+      tag: "به وب‌سایت شخصی من خوش آمدید",
+      hero: "سلام، من <span>بلندی</span> هستم.",
+      intro: "به وب‌سایت شخصی من خوش آمدید. اینجا می‌توانید با سوابق حرفه‌ای، مهارت‌ها، پروژه‌ها و فعالیت‌های خلاقانه من آشنا شوید.",
+      button: "مشاهده نمونه‌کارها",
+      headings: ["درباره من", "مهارت‌های من", "نمونه‌کارهای من", "ارتباط با من"],
+      about: "من فردی خلاق و علاقه‌مند به طراحی، فناوری و تجربه‌های دیجیتال هستم. این وب‌سایت برای معرفی فعالیت‌ها و مسیر حرفه‌ای من ایجاد شده است.",
+      skills: [
+        ["طراحی", "تفکر خلاق و ارتباط بصری."],
+        ["طراحی وب", "طراحی رابط‌های مدرن و واکنش‌گرا."],
+        ["فناوری", "ابزارهای دیجیتال و راهکارهای فناوری."]
+      ],
+      portfolio: "پروژه‌های منتخب و فعالیت‌های حرفه‌ای من در این بخش قرار خواهند گرفت.",
+      projects: [
+        ["پروژه اول", "توضیحات پروژه در این قسمت قرار می‌گیرد."],
+        ["پروژه دوم", "توضیحات پروژه در این قسمت قرار می‌گیرد."],
+        ["پروژه سوم", "توضیحات پروژه در این قسمت قرار می‌گیرد."]
+      ],
+      contact: "برای همکاری یا دریافت اطلاعات بیشتر می‌توانید با من تماس بگیرید.",
+      email: "ایمیل:",
+      footer: "تمامی حقوق محفوظ است."
+    },
 
+    en: {
+      logo: "ASEMAN.",
+      menu: ["About", "Skills", "Portfolio", "Contact"],
+      tag: "WELCOME TO MY WEBSITE",
+      hero: "Hello, I'm <span>Aseman</span>.",
+      intro: "Welcome to my personal website. Here you can explore my professional background, skills, projects and creative work.",
+      button: "Explore My Work",
+      headings: ["About Me", "My Skills", "My Portfolio", "Contact Me"],
+      about: "I am a creative professional interested in design, technology and digital experiences. This website introduces my work and professional journey.",
+      skills: [
+        ["Design", "Creative thinking and visual communication."],
+        ["Web Design", "Modern and responsive website interfaces."],
+        ["Technology", "Digital tools and technology solutions."]
+      ],
+      portfolio: "Selected projects and professional work will be presented here.",
+      projects: [
+        ["Project One", "Project description will be added here."],
+        ["Project Two", "Project description will be added here."],
+        ["Project Three", "Project description will be added here."]
+      ],
+      contact: "Interested in working together? Feel free to contact me.",
+      email: "Email:",
+      footer: "All rights reserved."
+    }
+  };
+
+  function changeLanguage(lang) {
+    const t = translations[lang];
+
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+
+    document.querySelector(".logo").textContent = t.logo;
+
+    document.querySelectorAll(".nav-links a").forEach((item, i) => {
+      item.textContent = t.menu[i];
+    });
+
+    document.querySelector(".tag").textContent = t.tag;
+    document.querySelector("h1").innerHTML = t.hero;
+    document.querySelector(".hero p").textContent = t.intro;
+    document.querySelector(".hero .button").textContent = t.button;
+
+    document.querySelectorAll("section h2").forEach((item, i) => {
+      item.textContent = t.headings[i];
+    });
+
+    document.querySelector("#about .description").textContent = t.about;
+
+    document.querySelectorAll("#skills .card").forEach((card, i) => {
+      card.querySelector("h3").textContent = t.skills[i][0];
+      card.querySelector("p").textContent = t.skills[i][1];
+    });
+
+    document.querySelector("#portfolio > .container > .description").textContent = t.portfolio;
+
+    document.querySelectorAll("#portfolio .card").forEach((card, i) => {
+      card.querySelector("h3").textContent = t.projects[i][0];
+      card.querySelector("p").textContent = t.projects[i][1];
+    });
+
+    document.querySelector("#contact .description").textContent = t.contact;
+
+    const email = document.querySelector("#contact .description + p");
+    email.innerHTML = t.email + ' <a href="mailto:your-email@gmail.com">your-email@gmail.com</a>';
+
+    document.querySelector("footer").innerHTML =
+      "© 2026 Aseman. " + t.footer;
+
+    document.querySelector("#languageToggle").textContent =
+      lang === "fa" ? "EN" : "FA";
+
+    document.title = lang === "fa"
+      ? "بلندی | وب‌سایت شخصی"
+      : "Aseman | Personal Portfolio";
+  }
+
+  document.querySelector("#languageToggle").addEventListener("click", () => {
+    const currentLang = document.documentElement.lang;
+    changeLanguage(currentLang === "fa" ? "en" : "fa");
+  });
+
+  changeLanguage("fa");
+</script>
 </body>
 </html>
